@@ -43,7 +43,7 @@ const About = () => {
             I am a Java Backend / Java Full Stack Developer with hands-on experience in building secure,
             scalable RESTful applications using Spring Boot, MySQL, and React.js. I have worked on real-world
             projects involving authentication, role-based access control, and third-party API integrations,
-            and I enjoy solving practical problems with clean, production-ready code.
+            and I enjoy solving practical problems with clean, production-ready code.Currentaly working on Microservice Project. 
           </p>
           {/* Resume Button */}
           <a
