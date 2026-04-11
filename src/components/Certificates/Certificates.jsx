@@ -5,7 +5,7 @@ const Certificates = () => {
   return (
     <section
       id="certificates"
-      className="py-24 pb-24 px-[12vw] md:px-[7vw] lg:px-[16vw] font-sans"
+      className="py-24 pb-24 px-[12vw] md:px-[7vw] lg:px-[10vw] font-sans"
     >
       {/* Section Title */}
       <div className="text-center mb-16">

@@ -7,7 +7,7 @@ const About = () => {
   return (
     <section
       id="about"
-      className="py-4 px-[7vw] md:px-[7vw] lg:px-[20vw] font-sans mt-16 md:mt-24 lg:mt-32"
+      className="py-4 px-[7vw] md:px-[7vw] lg:px-[10vw] font-sans mt-16 md:mt-24 lg:mt-32"
     >
       <div className="flex flex-col-reverse md:flex-row justify-between items-center">
         {/* Left Side */}
@@ -26,8 +26,8 @@ const About = () => {
             <ReactTypingEffect
               text={[
                 'Java Backend Developer',
-                'Java Full Stack Developer',
-                'Spring Boot Developer',
+                'Full Stack Developer',
+                'MERN Developer',
               ]}
               speed={100}
               eraseSpeed={50}
@@ -40,8 +40,8 @@ const About = () => {
           </h3>
           {/* About Me Paragraph */}
           <p className="text-base sm:text-lg md:text-lg text-gray-400 mb-10 mt-8 leading-relaxed">
-            I am a Java Backend / Java Full Stack Developer with hands-on experience in building secure,
-            scalable RESTful applications using Spring Boot, MySQL, and React.js. I have worked on real-world
+            I am a Java Backend / Java Full Stack Developer/ MERN with hands-on experience in building secure,
+            scalable RESTful applications using Spring Boot, Node.js, MySQL, MongoDB, and React.js, TypeScript. I have worked on real-world
             projects involving authentication, role-based access control, and third-party API integrations,
             and I enjoy solving practical problems with clean, production-ready code.Currentaly working on Microservice Project. 
           </p>
@@ -56,7 +56,19 @@ const About = () => {
               boxShadow: '0 0 2px #8245ec, 0 0 2px #8245ec, 0 0 40px #8245ec',
             }}
           >
-            DOWNLOAD CV
+            JAVA DOWNLOAD CV
+          </a>
+            <a
+            href="https://drive.google.com/file/d/1uP3XTJ_MdxBggLb1QAr3zjfATMF8cjIJ/view?usp=drive_link"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block text-white py-3 px-8 rounded-full mt-5 text-lg font-bold transition duration-300 transform hover:scale-105"
+            style={{
+              background: 'linear-gradient(90deg, #8245ec, #a855f7)',
+              boxShadow: '0 0 2px #8245ec, 0 0 2px #8245ec, 0 0 40px #8245ec',
+            }}
+          >
+            MERN DOWNLOAD CV
           </a>
           
         </div>

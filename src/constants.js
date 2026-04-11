@@ -52,16 +52,16 @@ import electronicStoreLogo from './assets/work_logo/ElectronicStore.png';
 
 export const SkillsInfo = [
   {
-    title: 'Backend (Java)',
+    title: 'Backend',
     skills: [
-      { name: 'Java', logo: javaLogo },
       { name: 'Spring Boot', logo: springbootLogo },
-      { name: 'Spring MVC', logo: springbootLogo },
       { name: 'Spring Security', logo: springbootLogo },
       { name: 'RESTful APIs', logo: springbootLogo },
-      { name: 'Hibernate / JPA', logo: javaLogo },
-      { name: 'JWT / OAuth2', logo: springbootLogo },
+      {name:'Node.js', logo: nodejsLogo},
+      {name:'Express.js', logo: expressjsLogo},
       { name: 'MySQL', logo: mysqlLogo },
+      { name: 'MongoDB', logo: mongodbLogo},
+
     ],
   },
   {
@@ -70,6 +70,7 @@ export const SkillsInfo = [
       { name: 'HTML5', logo: htmlLogo },
       { name: 'CSS3', logo: cssLogo },
       { name: 'JavaScript (ES6+)', logo: javascriptLogo },
+      { name: 'TypeScript', logo: typescriptLogo },
       { name: 'React.js', logo: reactjsLogo },
       { name: 'Tailwind CSS', logo: tailwindcssLogo },
     ],
@@ -79,6 +80,7 @@ export const SkillsInfo = [
     skills: [
       { name: 'Java', logo: javaLogo },
       { name: 'Python', logo: pythonLogo },
+      { name: 'Node.js', logo: nodejsLogo },
       { name: 'Git', logo: gitLogo },
       { name: 'GitHub', logo: githubLogo },
       { name: 'Postman', logo: postmanLogo },
@@ -88,8 +90,8 @@ export const SkillsInfo = [
   {
     title: 'Others',
     skills: [
-      { name: 'Spring AI (Basic)', logo: springbootLogo },
-      { name: 'Microservices (Basic)', logo: springbootLogo },
+      { name: 'Spring AI', logo: springbootLogo },
+      { name: 'Microservices ', logo: springbootLogo },
       { name: 'Docker (Basic)', logo: mcLogo },
       { name: 'AWS EC2 (Basic)', logo: vercelLogo },
     ],
