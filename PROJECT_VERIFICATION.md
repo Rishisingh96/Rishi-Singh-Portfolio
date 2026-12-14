@@ -8,13 +8,17 @@ This document tracks verified project metadata, missing assets/URLs, and items r
 
 | # | Project | Category | Status | GitHub URL | Live URL | Screenshot Asset | Verification Needed |
 | :-: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | **SkillBridge LMS** | Full Stack & AI | Completed | `https://github.com/Rishisingh96/SkillBridge-LMS` | `https://skillbridgelearnbyrishi.vercel.app/` | Missing (`UI fallback card`) | Add screenshot if desired |
-| 2 | **StudioNest** | Full Stack & AI | Completed | `https://github.com/Rishisingh96/StudioNest-Application` | None (`Hidden`) | Missing (`UI fallback card`) | Confirm if deployed live URL exists & add screenshot |
-| 3 | **Mahabharat Path ePaper** | Client & Web Platforms | Client Project | Private / Not provided (`Hidden`) | Not provided (`Hidden`) | Missing (`UI fallback card`) | Confirm if public live URL or screenshot can be shared |
-| 4 | **Battery Business Platform** | Client & Web Platforms | Client Project | Private / Not provided (`Hidden`) | Not provided (`Hidden`) | Missing (`UI fallback card`) | Confirm domain/live URL and approved client screenshot |
-| 5 | **DigiChakshu / Digital Sathi** | Client & Web Platforms | Client Project | Private / Not provided (`Hidden`) | Not provided (`Hidden`) | Missing (`UI fallback card`) | Confirm final display name, live URL, and screenshot |
-| 6 | **Garima Studio Multiservice Website** | Client & Web Platforms | Completed | `https://github.com/Rishisingh96/garima-studio-multiservice-website` | `https://v0-garima-studio-multiservice.vercel.app` | Missing (`UI fallback card`) | Add screenshot if desired |
-| 7 | **Smart CCTV AI** | Full Stack & AI | **In Progress** | `https://github.com/Rishisingh96/Smart-CCTV-AI` | None (`Hidden`) | Missing (`UI fallback card`) | Add demo media once ready |
+| 1 | **SkillBridge LMS** | Personal Projects | Live | `https://github.com/Rishisingh96/SkillBridge-LMS` | `https://skillbridgelearnbyrishi.vercel.app/` | `src/assets/work_logo/SkillBridgeLMS.png` | Verified |
+| 2 | **StudioNest** | Personal Projects | Live | `https://github.com/Rishisingh96/StudioNest-Application` | `https://studionest-application.vercel.app/` | `src/assets/work_logo/StudioNest.png` | Verified |
+| 3 | **Garima Studio Multiservice Website** | Personal Projects | Live | `https://github.com/Rishisingh96/garima-studio-multiservice-website` | `https://v0-garima-studio-multiservice.vercel.app/` | `src/assets/work_logo/GarimaStudio.png` | Verified |
+| 4 | **RoomUnity** | Personal Projects | Completed | `https://github.com/Rishisingh96/RoomParterFinderApp` | None (`Hidden`) | `src/assets/work_logo/RoomUnity.png` | Confirm if live URL exists |
+| 5 | **Smart CCTV AI** | Personal Projects | **In Progress** | `https://github.com/Rishisingh96/Smart-CCTV-AI` | None (`Hidden`) | `src/assets/work_logo/SmartCCTVAI.png` | In progress |
+| 6 | **TenderlyYours — Restaurant Menu Website** | Company Production & Client | Client Project | Private (`Hidden`) | Not provided (`Hidden`) | Missing (`UI fallback card`) | Add live URL / screenshot if public |
+| 7 | **Mahabharat Path ePaper** | Company Production & Client | Live | Private (`Hidden`) | `https://epaper.mahabharatpath.com/` | Missing (`UI fallback card`) | Add screenshot if desired |
+| 8 | **Automotive Client Platform (Car Project)** | Company Production & Client | Client Project | Private (`Hidden`) | Not provided (`Hidden`) | Missing (`UI fallback card`) | Add live URL / screenshot if public |
+| 9 | **B2B Accounting Software** | Company Production & Client | Live | Private (`Hidden`) | `https://accounting.webixinfotech.com/` | `src/assets/work_logo/AcountingSoftware.png` | Verified |
+| 10 | **DigiChakshu** | Company Production & Client | Live | Private (`Hidden`) | `https://digichakshu.in/` | `src/assets/work_logo/DigiChakshu.png` | Verified |
+| 11 | **Diamond Batteries — Battery Business Platform** | Company Production & Client | Live | Private (`Hidden`) | `https://stagebattery.webixinfotech.in/login` | `src/assets/work_logo/BatteryPlatform.png` | Verified |
 | 8 | **Smart Email Assistant** | Full Stack & AI | Completed | `https://github.com/Rishisingh96/Smart-Email-Assistant-App` | None (`Hidden`) | `src/assets/work_logo/EmailAIReply.png` | Confirm if deployed live URL exists |
 | 9 | **RoomUnity** | Java & Spring Boot | Completed | `https://github.com/Rishisingh96/RoomParterFinderApp` | None (`Hidden`) | `src/assets/work_logo/RoomUnity.png` | Confirm if deployed live URL exists |
 | 10 | **Bazaaro** | Java & Spring Boot | Completed | `https://github.com/Rishisingh96/Bazaaro-app` | None (`Hidden`) | `src/assets/work_logo/Bazzaroapp.png` (GitHub repo screenshot) | Replace GitHub screenshot with app UI screenshot if available |

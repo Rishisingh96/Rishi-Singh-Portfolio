@@ -16,8 +16,8 @@ export const experiences = [
       'Delivered features, bug fixes, and performance improvements on a live automotive client platform; built the Webix landing page and a responsive static restaurant menu website (TenderlyYours) for a client.',
       'Built the Mahabharat Path ePaper platform (epaper.mahabharatpath.com) with Next.js and FastAPI featuring edition-wise weekly editions, an online reader, and SEO-focused development.',
       'Developed a B2B Accounting Software for wholesale businesses covering billing, inventory, GST, and reporting.',
-      'Owned a client Battery Business Platform (Diamond Batteries) end to end from requirements and client communication to full-stack implementation.',
-      'Built 33 financial calculators and tools for the DigiChakshu banking app (digichakshu.in), along with Digizone, location services, Bulk upload service, and supporting modules.',
+      'Owned a client Battery Business Platform (Diamond Batteries) end to end from requirements and client communication to full-stack production implementation with RBAC, JWT, and Socket.IO.',
+      'Built 33 financial calculators and tools for the DigiChakshu banking app (digichakshu.in), along with AI & voice features via Gemini API, Digizone, location services, Bulk upload service, RBAC, JWT, and Socket.IO.',
     ],
     skills: [
       'React.js',
@@ -32,6 +32,9 @@ export const experiences = [
       'TypeScript',
       'Tailwind CSS',
       'REST APIs',
+      'JWT',
+      'Socket.IO',
+      'Gemini API',
     ],
   },
   {
