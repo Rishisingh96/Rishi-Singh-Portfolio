@@ -1,45 +1,99 @@
-# 🌐 Animated Portfolio Website
+# Rishi Singh — Portfolio (`Full Stack Developer with AI`)
 
-A sleek, responsive, and fully customizable **animated portfolio website** built using **React.js** and **Tailwind CSS**. This project gained **85K+ views** on [YouTube]([https://youtube.com/your-video-link](https://youtu.be/ypSc8HEurGQ?si=yI3GJCye3sAKoemW)) – loved by developers and students for its modern design and clean code.
+Personal developer portfolio for **Rishi Singh** (`Indore, Madhya Pradesh, India`), showcasing full-stack web applications, backend API systems, client platforms, and AI-integrated projects across React, Next.js, TypeScript, Node.js, Express, Python FastAPI, Java Spring Boot, PostgreSQL, MongoDB, Gemini API, and LangChain.
 
-## 🚀 Live Demo
+Live Portfolio: https://rishi-singh-portfolio.vercel.app
 
-🔗 [View Portfolio Live](https://tarunkaushik.vercel.app/)
+---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
-- ⚛️ React.js
-- 🎨 Tailwind CSS
-- 💾 Vercel(for deployment)
+- **Frontend:** React 18, Vite 6, Tailwind CSS 3
+- **UI & Utilities:** `react-icons`, `react-parallax-tilt`, `react-typing-effect`, `react-toastify`
+- **Contact Form:** `@emailjs/browser`
+- **Linting:** ESLint 9 (`eslint-plugin-react`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`)
 
-## 📁 Features
+---
 
-- Responsive design for all screen sizes 📱💻
-- Smooth scroll and animation effects ✨
-- Clean and modular React components 🧩
-- Easy to customize with Tailwind utility classes 🎯
-- Professional sections: About, Skills, Projects, Contact, etc. 👨‍💻
+## Folder Structure
 
+```text
+Rishi-Singh-Portfolio/
+├── index.html                  # HTML entry, SEO & Open Graph metadata
+├── package.json                # Dependencies and npm scripts
+├── tailwind.config.js          # Tailwind configuration & animations
+├── vite.config.js              # Vite configuration
+├── public/
+│   ├── vite.svg
+│   └── resume/                 # Place Rishi_Singh_Resume_2026.pdf here
+└── src/
+    ├── App.jsx                 # Main page composition
+    ├── index.css               # Global styles & Tailwind layers
+    ├── main.jsx                # React root mount
+    ├── constants.js            # Backward-compatible re-exports from src/data/*
+    ├── assets/                 # Logos, profile images, and project screenshots
+    ├── data/
+    │   ├── profile.js          # Identity, summary, typing roles, socials, resume config
+    │   ├── skills.js           # Categorized technical skills
+    │   ├── experience.js       # Professional experience timeline data
+    │   ├── projects.js         # Prioritized projects, features, architecture & links
+    │   ├── education.js        # Academic background
+    │   └── certifications.js   # Verified trainings and certifications
+    └── components/
+        ├── BlurBlob.jsx
+        ├── Navbar/Navbar.jsx
+        ├── About/About.jsx
+        ├── Skills/Skills.jsx
+        ├── Experience/Experience.jsx
+        ├── Work/Work.jsx
+        ├── Education/Education.jsx
+        ├── Certificates/Certificates.jsx
+        ├── Contact/Contact.jsx
+        └── Footer/Footer.jsx
+```
 
-## 🧑‍💻 How to Use
+---
 
-### 1. Clone the Repo
+## Resume Setup
 
-```bash
-git clone [https://github.com/codingmastr/Tarun-s-Portfolio.git]
-cd your-repo-name
-````
+The **Download Master Resume** button uses a single configurable path defined in `src/data/profile.js`:
 
-### 2. Install Dependencies
+```js
+resume: {
+  label: 'Download Master Resume',
+  path: '/resume/Rishi_Singh_Resume_2026.pdf',
+  fileName: 'Rishi_Singh_Resume_2026.pdf',
+}
+```
+
+Place your latest resume PDF at:
+
+```text
+public/resume/Rishi_Singh_Resume_2026.pdf
+```
+
+(Or update `profile.resume.path` and `profile.resume.fileName` in `src/data/profile.js` to match your filename.)
+
+---
+
+## Getting Started
+
+### 1. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 3. Run the App
+### 2. Start Development Server
 
 ```bash
-npm start
+npm run dev
+```
+
+### 3. Run ESLint
+
+```bash
+npm run lint
 ```
 
 ### 4. Build for Production
@@ -48,12 +102,19 @@ npm start
 npm run build
 ```
 
-## 📹 YouTube Tutorial
+### 5. Preview Production Build
 
-Watch the full build on YouTube:
-📺 [React Portfolio Website - 85K+ Views](https://youtu.be/ypSc8HEurGQ?si=winjJhc9qzNrCqLD)
+```bash
+npm run preview
+```
 
-## 🌟 Credits
+---
 
-This project was created with ❤️ by [Tarun Kaushik](https://tarunkaushik.vercel.app/).
-If you like it, feel free to ⭐ this repository and share!
+## Deployment (Vercel)
+
+1. Push the repository to GitHub (`https://github.com/Rishisingh96/Rishi-Singh-Portfolio`).
+2. Import the repository in [Vercel](https://vercel.com/).
+3. Use the default Vite build settings:
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+4. Ensure `public/resume/Rishi_Singh_Resume_2026.pdf` is committed before deploying so the resume download button resolves in production.

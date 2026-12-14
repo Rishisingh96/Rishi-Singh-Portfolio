@@ -1,24 +1,85 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import profileimage from '../../assets/name-tiger-logo.jpg';
+import { profile } from "../../data/profile";
+
+const MENU_ITEMS = [
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "experience", label: "Experience" },
+  { id: "work", label: "Projects" },
+  { id: "education", label: "Education" },
+  { id: "certificates", label: "Certificates" },
+  { id: "contact", label: "Contact" },
+];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
+  const [activeSection, setActiveSection] = useState("about");
   const [isScrolled, setIsScrolled] = useState(false);
+  const navRef = useRef(null);
 
-  // Detect scroll and change navbar background
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Smooth scroll function
+  useEffect(() => {
+    const sectionIds = MENU_ITEMS.map((item) => item.id);
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible.length > 0) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: "-25% 0px -55% 0px",
+        threshold: [0.1, 0.25, 0.5],
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+
+    const handleClickOutside = (event) => {
+      if (navRef.current && !navRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isOpen]);
+
   const handleMenuItemClick = (sectionId) => {
     setActiveSection(sectionId);
     setIsOpen(false);
@@ -29,132 +90,141 @@ const Navbar = () => {
     }
   };
 
-  const menuItems = [
-    { id: "about", label: "About" },
-    { id: "skills", label: "Skills" },
-    { id: "experience", label: "Experience" },
-    { id: "work", label: "Projects" },
-    { id: "education", label: "Education" },
-    { id: "certificates", label: "Certificates" },
-    { id: "contact", label: "Contact" },
-  ];
-
   return (
     <nav
-      className={`fixed top-0 w-full z-50 transition duration-300 px-[7vw] md:px-[7vw] lg:px-[10vw] ${
-        isScrolled ? "bg-[#050414] bg-opacity-50 backdrop-blur-md shadow-md" : "bg-transparent"
+      ref={navRef}
+      aria-label="Primary navigation"
+      className={`fixed top-0 w-full z-50 transition duration-300 px-[6vw] md:px-[7vw] lg:px-[10vw] ${
+        isScrolled
+          ? "bg-[#050414]/85 backdrop-blur-md shadow-md border-b border-white/10"
+          : "bg-transparent"
       }`}
     >
-      <div className="text-white py-5 flex justify-between items-center">
-        {/* Logo */}
-        {/* <div className="text-lg font-semibold cursor-pointer">
-          <span className="text-[#8245ec]">&lt;</span>
-          <span className="text-white">Rishi</span>
-          <span className="text-[#8245ec]">/</span>
-          <span className="text-white">Singh</span>
-          <span className="text-[#8245ec]">&gt;</span>
-        </div> */}
-        <div className="hidden md:flex space-x-4">
-        
-          <a
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-300 hover:text-[#8245ec]"
-          >
-            <img 
-              src={profileimage}
-              alt="Rishi Singh"
-              className=" size-11 rounded-full object-cover drop-shadow-[0_10px_20px_rgba(130,69,236,0.5)]"
-            />
-          </a>
-        </div>
+      <div className="max-w-6xl mx-auto text-white py-4 flex justify-between items-center">
+        {/* Brand Logo Link */}
+        <a
+          href="#about"
+          onClick={(e) => {
+            e.preventDefault();
+            handleMenuItemClick("about");
+          }}
+          aria-label={`${profile.name} - Scroll to top`}
+          className="flex items-center space-x-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8245ec] rounded-full"
+        >
+          <img
+            src={profile.brandLogo}
+            alt={profile.name}
+            className="w-10 h-10 md:w-11 md:h-11 rounded-full object-cover border border-purple-500/40 drop-shadow-[0_6px_14px_rgba(130,69,236,0.45)] group-hover:scale-105 transition-transform"
+          />
+          <span className="hidden sm:inline-block font-semibold text-base tracking-wide text-white group-hover:text-[#a855f7] transition-colors">
+            {profile.name}
+          </span>
+        </a>
 
         {/* Desktop Menu */}
-        <ul className="hidden md:flex space-x-8 text-gray-300">
-          {menuItems.map((item) => (
-            <li
-              key={item.id}
-              className={`cursor-pointer hover:text-[#8245ec] ${
-                activeSection === item.id ? "text-[#8245ec]" : ""
-              }`}
-            >
-              <button onClick={() => handleMenuItemClick(item.id)}>
-                {item.label}
-              </button>
-            </li>
-          ))}
-        </ul>
-
-        {/* Social Icons */}
-        <div className="hidden md:flex space-x-4">
-          <a
-            href="https://github.com/Rishisingh96"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-300 hover:text-[#8245ec]"
-          >
-            <FaGithub size={24} />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/rishi-singh-in"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-300 hover:text-[#8245ec]"
-          >
-            <FaLinkedin size={24} />
-          </a>
-        </div>
-
-        {/* Mobile Menu Icon */}
-        <div className="md:hidden">
-          {isOpen ? (
-            <FiX
-              className="text-3xl text-[#8245ec] cursor-pointer"
-              onClick={() => setIsOpen(false)}
-            />
-          ) : (
-            <FiMenu
-              className="text-3xl text-[#8245ec] cursor-pointer"
-              onClick={() => setIsOpen(true)}
-            />
-          )}
-        </div>
-      </div>
-
-      {/* Mobile Menu Items */}
-      {isOpen && (
-        <div className="absolute top-16 left-1/2 transform -translate-x-1/2 w-4/5 bg-[#050414] bg-opacity-50 backdrop-filter backdrop-blur-lg z-50 rounded-lg shadow-lg md:hidden">
-          <ul className="flex flex-col items-center space-y-4 py-4 text-gray-300">
-            {menuItems.map((item) => (
-              <li
-                key={item.id}
-                className={`cursor-pointer hover:text-white ${
-                  activeSection === item.id ? "text-[#8245ec]" : ""
-                }`}
-              >
-                <button onClick={() => handleMenuItemClick(item.id)}>
+        <ul className="hidden md:flex items-center space-x-6 lg:space-x-8 text-sm lg:text-base text-gray-300">
+          {MENU_ITEMS.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  onClick={() => handleMenuItemClick(item.id)}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`transition-colors hover:text-[#a855f7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8245ec] rounded px-1 py-0.5 ${
+                    isActive ? "text-[#a855f7] font-semibold" : "text-gray-300"
+                  }`}
+                >
                   {item.label}
                 </button>
               </li>
-            ))}
-            <div className="flex space-x-4">
+            );
+          })}
+        </ul>
+
+        {/* Desktop Social Icons */}
+        <div className="hidden md:flex items-center space-x-4">
+          <a
+            href={profile.socials.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile"
+            className="text-gray-300 hover:text-[#a855f7] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8245ec] rounded p-1"
+          >
+            <FaGithub size={22} />
+          </a>
+          <a
+            href={profile.socials.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn profile"
+            className="text-gray-300 hover:text-[#a855f7] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8245ec] rounded p-1"
+          >
+            <FaLinkedin size={22} />
+          </a>
+        </div>
+
+        {/* Mobile Menu Button */}
+        <div className="md:hidden">
+          <button
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-2 text-2xl text-[#a855f7] hover:text-white transition-colors rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8245ec]"
+          >
+            {isOpen ? <FiX /> : <FiMenu />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Menu Drawer */}
+      {isOpen && (
+        <div
+          id="mobile-navigation"
+          className="absolute top-[4.5rem] left-1/2 -translate-x-1/2 w-[90%] max-w-sm bg-[#0b0920]/95 backdrop-blur-lg z-50 rounded-2xl border border-purple-500/30 shadow-2xl md:hidden"
+        >
+          <ul className="flex flex-col items-center space-y-3 py-5 text-gray-300">
+            {MENU_ITEMS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <li key={item.id} className="w-full text-center">
+                  <button
+                    type="button"
+                    onClick={() => handleMenuItemClick(item.id)}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`w-full py-2 text-base transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8245ec] ${
+                      isActive
+                        ? "text-[#a855f7] font-semibold"
+                        : "text-gray-300"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                </li>
+              );
+            })}
+            <li className="flex items-center space-x-5 pt-2 border-t border-white/10 w-3/4 justify-center">
               <a
-                href="https://github.com/Rishisingh96"
+                href={profile.socials.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-300 hover:text-white"
+                aria-label="GitHub profile"
+                className="text-gray-300 hover:text-white p-1"
               >
-                <FaGithub size={24} />
+                <FaGithub size={22} />
               </a>
               <a
-                href="https://www.linkedin.com/in/rishi-singh-in"
+                href={profile.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-300 hover:text-white"
+                aria-label="LinkedIn profile"
+                className="text-gray-300 hover:text-white p-1"
               >
-                <FaLinkedin size={24} />
+                <FaLinkedin size={22} />
               </a>
-            </div>
+            </li>
           </ul>
         </div>
       )}

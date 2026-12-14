@@ -1,8 +1,17 @@
-import React from "react";
 import { FaLinkedin, FaGithub } from "react-icons/fa";
+import { profile } from "../../data/profile";
+
+const FOOTER_LINKS = [
+  { name: "About", id: "about" },
+  { name: "Skills", id: "skills" },
+  { name: "Experience", id: "experience" },
+  { name: "Projects", id: "work" },
+  { name: "Education", id: "education" },
+  { name: "Certificates", id: "certificates" },
+  { name: "Contact", id: "contact" },
+];
 
 const Footer = () => {
-  // Smooth scroll function
   const handleScroll = (sectionId) => {
     const section = document.getElementById(sectionId);
     if (section) {
@@ -11,52 +20,54 @@ const Footer = () => {
   };
 
   return (
-    <footer className="text-white py-8 px-[12vw] md:px-[7vw] lg:px-[10vw]">
+    <footer className="text-white py-10 px-[6vw] md:px-[7vw] lg:px-[10vw] border-t border-white/10">
       <div className="container mx-auto text-center">
-        {/* Name / Logo */}
-        <h2 className="text-xl font-semibold text-purple-500">Rishi Singh</h2>
+        <h2 className="text-xl font-semibold text-[#a855f7]">
+          {profile.name}
+        </h2>
+        <p className="text-xs sm:text-sm text-gray-400 mt-1">{profile.title}</p>
 
-        {/* Navigation Links - Responsive */}
-        <nav className="flex flex-wrap justify-center space-x-4 sm:space-x-6 mt-4">
-          {[
-            { name: "About", id: "about" },
-            { name: "Skills", id: "skills" },
-            { name: "Experience", id: "experience" },
-            { name: "Projects", id: "work" },
-            { name: "Education", id: "education" },
-            { name: "Certificates", id: "certificates" },
-          ].map((item, index) => (
+        {/* Navigation Links */}
+        <nav
+          aria-label="Footer navigation"
+          className="flex flex-wrap justify-center gap-x-5 gap-y-2 mt-5"
+        >
+          {FOOTER_LINKS.map((item) => (
             <button
-              key={index}
+              key={item.id}
+              type="button"
               onClick={() => handleScroll(item.id)}
-              className="hover:text-purple-500 text-sm sm:text-base my-1"
+              className="text-gray-300 hover:text-[#a855f7] text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8245ec] rounded px-1"
             >
               {item.name}
             </button>
           ))}
         </nav>
 
-        {/* Social Media Icons - Responsive */}
-        <div className="flex flex-wrap justify-center space-x-4 mt-6">
-          {[
-            { icon: <FaLinkedin />, link: "https://www.linkedin.com/in/rishi-singh-in" },
-            { icon: <FaGithub />, link: "https://github.com/Rishisingh96" },
-          ].map((item, index) => (
-            <a
-              key={index}
-              href={item.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xl hover:text-purple-500 transition-transform transform hover:scale-110"
-            >
-              {item.icon}
-            </a>
-          ))}
+        {/* Social Links */}
+        <div className="flex justify-center space-x-5 mt-6">
+          <a
+            href={profile.socials.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn profile"
+            className="text-xl text-gray-300 hover:text-[#a855f7] transition-transform transform hover:scale-110"
+          >
+            <FaLinkedin />
+          </a>
+          <a
+            href={profile.socials.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile"
+            className="text-xl text-gray-300 hover:text-[#a855f7] transition-transform transform hover:scale-110"
+          >
+            <FaGithub />
+          </a>
         </div>
 
-        {/* Copyright Text */}
-        <p className="text-sm text-gray-400 mt-6">
-          © {new Date().getFullYear()} Rishi Singh. All rights reserved.
+        <p className="text-xs sm:text-sm text-gray-400 mt-6">
+          © {new Date().getFullYear()} {profile.name}. All rights reserved.
         </p>
       </div>
     </footer>

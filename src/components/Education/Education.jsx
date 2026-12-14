@@ -1,80 +1,91 @@
-import React from "react";
-import { education } from "../../constants"; // Import the education data
+import { education } from "../../data/education";
 
 const Education = () => {
   return (
     <section
       id="education"
-      className="py-24 pb-24 px-[12vw] md:px-[7vw] lg:px-[10vw] font-sans bg-skills-gradient clip-path-custom-3"
+      className="py-20 pb-24 px-[5vw] sm:px-[6vw] md:px-[7vw] lg:px-[10vw] font-sans bg-skills-gradient clip-path-custom-3"
     >
-      {/* Section Title */}
-      <div className="text-center mb-16">
-        <h2 className="text-4xl font-bold text-white">EDUCATION</h2>
-        <div className="w-32 h-1 bg-purple-500 mx-auto mt-4"></div>
-        <p className="text-gray-400 mt-4 text-lg font-semibold">
-          My education has been a journey of learning and development. Here are the details of my academic background
-        </p>
-      </div>
+      <div className="max-w-6xl mx-auto">
+        {/* Section Title */}
+        <div className="text-center mb-14 sm:mb-16">
+          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-wide">
+            EDUCATION
+          </h2>
+          <div className="w-24 h-1 bg-[#8245ec] mx-auto mt-3" />
+          <p className="text-gray-300/90 mt-4 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto">
+            Academic qualifications that built my foundation in computer science,
+            software engineering, and database systems.
+          </p>
+        </div>
 
-      {/* Education Timeline */}
-      <div className="relative">
-        {/* Vertical line */}
-        <div className="absolute sm:left-1/2 left-0 transform -translate-x-1/2 sm:-translate-x-0 w-1 bg-white h-full"></div>
-
-        {/* Education Entries */}
-        {education.map((edu, index) => (
+        {/* Education Timeline */}
+        <div className="relative">
           <div
-            key={edu.id}
-            className={`flex flex-col sm:flex-row items-center mb-16 ${
-              index % 2 === 0 ? "sm:justify-start" : "sm:justify-end"
-            }`}
-          >
-            {/* Timeline Circle */}
-            {/* <div className="absolute sm:left-1/2 left-0 transform -translate-x-1/2 bg-gray-400 border-4 border-[#8245ec] w-12 h-12 sm:w-16 sm:h-16 rounded-full flex justify-center items-center z-10">
-              <img
-                src={edu.img}
-                alt={edu.school}
-                className="w-full h-full object-cover rounded-full"
-              />
-            </div> */}
+            aria-hidden="true"
+            className="absolute left-3 md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-purple-500 via-purple-400/60 to-transparent"
+          />
 
-            {/* Content Section */}
-            <div
-              className={`w-full sm:max-w-md p-4 sm:p-8 rounded-2xl shadow-2xl border border-white bg-gray-900 backdrop-blur-md shadow-[0_0_20px_1px_rgba(130,69,236,0.3)] ${
-                index % 2 === 0 ? "sm:ml-0" : "sm:mr-0"
-              } sm:ml-44 sm:mr-44 ml-8 transform transition-transform duration-300 hover:scale-105`}
-            >
-              {/* Flex container for image and text */}
-              <div className="flex items-center space-x-6">
-                {/* School Logo/Image */}
-                <div className="w-24 h-16 bg-white rounded-md overflow-hidden">
-                  <img
-                    src={edu.img}
-                    alt={edu.school}
-                    className="w-full h-full object-cover"
+          <div className="space-y-10 sm:space-y-12">
+            {education.map((edu, index) => {
+              const isLeftOnDesktop = index % 2 === 0;
+
+              return (
+                <div
+                  key={edu.id}
+                  className={`relative flex flex-col md:flex-row items-start md:items-center ${
+                    isLeftOnDesktop ? "md:justify-start" : "md:justify-end"
+                  }`}
+                >
+                  {/* Timeline Dot */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute left-3 md:left-1/2 -translate-x-1/2 top-6 md:top-1/2 md:-translate-y-1/2 w-4 h-4 rounded-full bg-[#8245ec] border-4 border-[#050414] ring-2 ring-purple-400/70 z-10"
                   />
-                </div>
 
-                {/* Degree, School Name, and Date */}
-                <div className="flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-xl sm:text-xl font-semibold text-white">
-                      {edu.degree}
-                    </h3>
-                    <h4 className="text-md sm:text-sm text-gray-300">
-                      {edu.school}
-                    </h4>
+                  {/* Content Card */}
+                  <div className="w-[calc(100%-2rem)] ml-8 md:ml-0 md:w-[calc(50%-2.25rem)] p-5 sm:p-7 rounded-2xl border border-white/15 bg-gray-900/90 backdrop-blur-md shadow-[0_4px_20px_rgba(130,69,236,0.14)] hover:border-purple-500/45 transition-all duration-300">
+                    <div className="flex items-start gap-3.5 sm:gap-4">
+                      <div className="w-14 h-12 sm:w-16 sm:h-14 shrink-0 bg-white rounded-xl overflow-hidden border border-white/20 flex items-center justify-center">
+                        <img
+                          src={edu.img}
+                          alt={`${edu.school} logo`}
+                          width={64}
+                          height={56}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-contain p-1"
+                        />
+                      </div>
+
+                      <div className="min-w-0">
+                        <h3 className="text-lg sm:text-xl font-bold text-white leading-snug">
+                          {edu.degree}
+                        </h3>
+                        <p className="text-sm text-purple-300 font-medium mt-0.5">
+                          {edu.school}
+                        </p>
+                        <p className="text-xs sm:text-sm text-gray-400 mt-1">
+                          {edu.date}
+                        </p>
+                      </div>
+                    </div>
+
+                    {edu.grade && (
+                      <p className="mt-4 inline-block text-xs sm:text-sm font-semibold text-purple-200 bg-[#8245ec]/20 border border-purple-500/35 rounded-full px-3 py-1">
+                        Grade: {edu.grade}
+                      </p>
+                    )}
+
+                    <p className="mt-3 text-xs sm:text-sm lg:text-base text-gray-300/90 leading-relaxed">
+                      {edu.desc}
+                    </p>
                   </div>
-                  {/* Date at the bottom */}
-                  <p className="text-sm text-gray-500 mt-2">{edu.date}</p>
                 </div>
-              </div>
-
-              <p className="mt-4 text-gray-400 font-bold">Grade: {edu.grade}</p>
-              <p className="mt-4 text-gray-400">{edu.desc}</p>
-            </div>
+              );
+            })}
           </div>
-        ))}
+        </div>
       </div>
     </section>
   );
