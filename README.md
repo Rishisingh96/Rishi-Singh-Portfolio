@@ -61,15 +61,15 @@ The **Download Master Resume** button uses a single configurable path defined in
 ```js
 resume: {
   label: 'Download Master Resume',
-  path: '/resume/Rishi_Singh_Resume_2026.pdf',
-  fileName: 'Rishi_Singh_Resume_2026.pdf',
+  path: '/resume/Rishi_Singh_Full%20stack%20with%20AI_Resume_2026.pdf',
+  fileName: 'Rishi_Singh_Full_stack_with_AI_Resume_2026.pdf',
 }
 ```
 
-Place your latest resume PDF at:
+Resume PDF location:
 
 ```text
-public/resume/Rishi_Singh_Resume_2026.pdf
+public/resume/Rishi_Singh_Full stack with AI_Resume_2026.pdf
 ```
 
 (Or update `profile.resume.path` and `profile.resume.fileName` in `src/data/profile.js` to match your filename.)

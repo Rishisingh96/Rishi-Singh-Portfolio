@@ -1,214 +1,231 @@
-import emailAIReplyLogo from '../assets/work_logo/EmailAIReply.png';
+import skillBridgeLogo from '../assets/work_logo/SkillBridgeLMS.png';
+import studioNestLogo from '../assets/work_logo/StudioNest.png';
+import garimaStudioLogo from '../assets/work_logo/GarimaStudio.png';
 import roomUnityLogo from '../assets/work_logo/RoomUnity.png';
+import smartCctvLogo from '../assets/work_logo/SmartCCTVAI.png';
+import emailAIReplyLogo from '../assets/work_logo/EmailAIReply.png';
 import bazzaroLogo from '../assets/work_logo/Bazzaroapp.png';
 import quizAppLogo from '../assets/work_logo/Quizapp.png';
 import electronicStoreLogo from '../assets/work_logo/ElectronicStore.png';
+import digiChakshuLogo from '../assets/work_logo/DigiChakshu.png';
+import batteryPlatformLogo from '../assets/work_logo/BatteryPlatform.png';
 
-export const projectCategories = [
-  'All',
-  'Full Stack & AI',
-  'Client & Web Platforms',
-  'Java & Spring Boot',
+export const projectGroups = [
+  {
+    id: 'all',
+    label: 'All Projects',
+  },
+  {
+    id: 'personal',
+    label: 'Personal Projects',
+    title: 'Personal Projects',
+    subtitle:
+      'Independent full-stack, AI/computer-vision, and Java Spring Boot applications built end-to-end with live deployments and open-source repositories.',
+  },
+  {
+    id: 'company',
+    label: 'Company Production & Client Projects',
+    title: 'Company Production & Client Projects',
+    subtitle:
+      'Production web applications, client platforms, and enterprise systems delivered during my full-stack engineering tenure at Webix Infotech.',
+  },
 ];
 
 export const projects = [
+  // ==========================================
+  // 1. PERSONAL PROJECTS (Requested Sequence)
+  // ==========================================
   {
     id: 'skillbridge-lms',
+    group: 'personal',
+    tier: 'Featured Full Stack + AI',
     initials: 'SB',
     title: 'SkillBridge LMS',
-    category: 'Full Stack & AI',
-    status: 'Completed',
+    category: 'MERN Stack & AI',
+    period: 'Mar 2026 – Jun 2026',
+    status: 'Live',
     shortDescription:
-      'Full-stack MERN Learning Management System with HLS video streaming, real-time Socket.IO messaging, Razorpay payments, and Google Gemini AI.',
+      'Production-ready MERN LMS with Admin/Instructor/Student dashboards, 100+ REST APIs, HLS video streaming, Socket.IO chat, Razorpay payments, and a Gemini AI chatbot.',
     description:
-      'A production-structured Learning Management System built with React, Node.js, Express, and MongoDB. Combines adaptive HLS video playback via FFmpeg, real-time Socket.IO communication, Razorpay checkout, Cloudinary media storage, PDF certificate/document generation, and Google Gemini AI assistance.',
+      'A production-ready Learning Management System built on the MERN stack featuring dedicated Admin, Instructor, and Student dashboards for courses, enrollment, lectures, progress tracking, certificates, and analytics. Powered by 100+ REST APIs with JWT, Google OAuth2, OTP, and RBAC, plus Razorpay payments, Cloudinary/Multer uploads, Nodemailer, PDFKit certificates, Socket.IO instructor–student chat, quiz unlocking after video completion, and a Gemini-powered AI chatbot with conversation history.',
     architecture:
-      'Separated React (Vite + Redux Toolkit + TanStack Query) frontend and Node.js/Express REST + Socket.IO backend backed by MongoDB, Cloudinary, and FFmpeg HLS media processing.',
+      'Decoupled React (Redux Toolkit + TanStack Query + HLS.js) frontend communicating with a Node.js/Express REST & Socket.IO backend, MongoDB persistence, FFmpeg HLS transcoding, and Vitest + Supertest automated test coverage.',
     contribution:
-      'Architected and built full-stack modules across React, Express, MongoDB, video streaming, real-time sockets, payments, and AI integration with Vitest/Playwright test coverage.',
+      'Designed and built the full-stack platform including 100+ REST endpoints, auth/RBAC, Razorpay & enrollment flows, real-time chat, Gemini AI tutor, and automated Vitest + Supertest test suites.',
     features: [
-      'Adaptive HLS video streaming pipeline powered by FFmpeg and HLS.js',
-      'Real-time interactions with Socket.IO and course analytics via Recharts',
-      'Razorpay payment integration, Cloudinary uploads, and PDFKit generation',
-      'Google Gemini AI integration alongside JWT cookie authentication',
+      'Role-based Admin, Instructor, and Student dashboards covering courses, lectures, progress, certificates, and analytics',
+      '100+ REST APIs secured with JWT, Google OAuth2, OTP verification, and role-based authorization',
+      'Razorpay checkout, Cloudinary/Multer media uploads, Nodemailer emails, and PDFKit certificate generation',
+      'Socket.IO real-time instructor–student chat and automatic quiz unlocking after video completion',
+      'Gemini-powered AI chatbot with persistent conversation history',
+      'Automated Vitest + Supertest suite covering auth, RBAC, payments, and enrollment flows',
     ],
     tags: [
       'React.js',
-      'Redux Toolkit',
-      'TanStack Query',
       'Node.js',
       'Express.js',
       'MongoDB',
+      'JWT',
+      'OAuth2',
       'Socket.IO',
+      'Razorpay',
       'Gemini API',
       'Tailwind CSS',
     ],
-    image: null,
+    image: skillBridgeLogo,
     github: 'https://github.com/Rishisingh96/SkillBridge-LMS',
     webapp: 'https://skillbridgelearnbyrishi.vercel.app/',
   },
   {
     id: 'studionest',
+    group: 'personal',
+    tier: 'Featured Full Stack (TypeScript)',
     initials: 'SN',
     title: 'StudioNest',
-    category: 'Full Stack & AI',
-    status: 'Completed',
+    category: 'TypeScript Full Stack + AI',
+    status: 'Live',
     shortDescription:
-      'TypeScript full-stack e-commerce and studio printing platform with Razorpay payments, Cloudinary uploads, and Google Gemini AI support.',
+      'Full-stack TypeScript e-commerce and studio services platform with custom printing, photo albums, 17+ REST modules, Razorpay payments, and Gemini AI chatbot.',
     description:
-      'A full-stack e-commerce and multi-service printing platform built with React, Redux Toolkit, TypeScript, Node.js, and Express. Supports product orders, document/photo/album/custom gift printing, Razorpay and QR payments, Nodemailer notifications, and Gemini AI customer support.',
+      'A multi-service e-commerce and studio services platform built with a full TypeScript stack supporting custom printing, photo albums, and document services. Includes 17+ REST route modules with Express middleware, JWT authentication, role-based admin/user access, Mongoose models, analytics dashboard, order history, PDF parsing, email notifications, Razorpay payments, Cloudinary uploads, and a Gemini AI chatbot with Redux Toolkit cart state.',
     architecture:
-      'TypeScript Express REST API validated with Zod and backed by MongoDB/Mongoose (with Prisma schema support), JWT auth, Cloudinary storage, and a React + Redux Toolkit frontend.',
+      'Full TypeScript MERN architecture: React + Redux Toolkit + React Router frontend (deployed on Vercel) paired with an Express + Mongoose REST backend (deployed on Render) integrating Razorpay, Cloudinary, PDF parsing, and Gemini AI.',
     contribution:
-      'Engineered backend TypeScript REST services, Razorpay/QR payment flows, Cloudinary upload pipelines, Gemini AI chat integration, and React/Redux frontend modules.',
+      'Engineered the end-to-end TypeScript frontend and backend, 17+ REST route modules, role-based access control, Razorpay checkout, PDF parsing, and Gemini AI support assistant.',
     features: [
-      'E-commerce catalog, shopping cart, and order management workflows',
-      'Dedicated studio services for documents, photo prints, albums, and custom gifts',
-      'Razorpay + QR payments, Cloudinary media storage, and Nodemailer notifications',
-      'Intelligent customer support powered by Google Gemini AI',
+      'Multi-service e-commerce platform for custom printing, photo albums, event prints, and document services',
+      '17+ modular TypeScript REST API route modules with Express middleware, JWT auth, and admin/user RBAC',
+      'Analytics dashboard, order history tracking, PDF parsing, and automated email notifications',
+      'Razorpay payment gateway, Cloudinary media uploads, and Redux Toolkit cart state management',
+      'Built-in Google Gemini AI chatbot for customer service and studio guidance',
     ],
     tags: [
-      'React.js',
       'TypeScript',
+      'React.js',
       'Redux Toolkit',
+      'React Router',
       'Node.js',
       'Express.js',
       'MongoDB',
       'Mongoose',
       'JWT',
+      'Razorpay',
       'Gemini API',
     ],
-    image: null,
+    image: studioNestLogo,
     github: 'https://github.com/Rishisingh96/StudioNest-Application',
-    webapp: null,
-  },
-  {
-    id: 'mahabharat-path-epaper',
-    initials: 'MP',
-    title: 'Mahabharat Path ePaper',
-    category: 'Client & Web Platforms',
-    status: 'Client Project',
-    shortDescription:
-      'Digital ePaper publishing platform developed at Webix Infotech using Next.js and Python FastAPI.',
-    description:
-      'A digital newspaper and ePaper platform built for online publication reading and edition management, pairing a Next.js frontend with a Python FastAPI backend.',
-    architecture:
-      'Decoupled Next.js web frontend communicating with a high-performance Python FastAPI REST backend.',
-    contribution:
-      'Developed full-stack features across the Next.js frontend and FastAPI backend as part of the Webix Infotech engineering team.',
-    features: [
-      'Digital ePaper edition browsing and reader interface',
-      'FastAPI backend endpoints for edition and content delivery',
-      'SEO-friendly Next.js routing and responsive layout',
-    ],
-    tags: ['Next.js', 'React.js', 'Python', 'FastAPI', 'Tailwind CSS', 'REST APIs'],
-    image: null,
-    github: null,
-    webapp: null,
-  },
-  {
-    id: 'battery-business-platform',
-    initials: 'BB',
-    title: 'Battery Business Platform',
-    category: 'Client & Web Platforms',
-    status: 'Client Project',
-    shortDescription:
-      'Client web platform built at Webix Infotech to manage battery business workflows and digital operations.',
-    description:
-      'A dedicated client platform developed during tenure at Webix Infotech to support product management, customer/dealer workflows, and business operations for a battery enterprise.',
-    architecture: null,
-    contribution:
-      'Built full-stack application modules, API integrations, and responsive UI screens for client operations.',
-    features: [
-      'Business workflow management and structured data views',
-      'Responsive web interface for desktop and mobile users',
-      'Backend API integration for catalog and operational records',
-    ],
-    tags: ['React.js', 'Node.js', 'Express.js', 'PostgreSQL', 'Tailwind CSS', 'REST APIs'],
-    image: null,
-    github: null,
-    webapp: null,
-  },
-  {
-    id: 'digichakshu',
-    initials: 'DC',
-    title: 'DigiChakshu / Digital Sathi',
-    category: 'Client & Web Platforms',
-    status: 'Client Project',
-    shortDescription:
-      'Banking and financial utility application featuring 33 financial calculators, Digizone, location services, and bulk upload modules.',
-    description:
-      'A comprehensive banking and financial services application developed at Webix Infotech, combining 33 interactive financial calculators and tools with Digizone, location-based service lookup, and bulk upload capabilities.',
-    architecture:
-      'Full-stack web architecture integrating modular financial calculation utilities, location services, and bulk data ingestion APIs.',
-    contribution:
-      'Developed and integrated 33 financial calculators and tools, Digizone features, location services, and bulk upload workflows.',
-    features: [
-      '33 interactive financial calculators and planning tools',
-      'Digizone module and location services integration',
-      'Bulk upload support for streamlined data processing',
-    ],
-    tags: ['React.js', 'Next.js', 'Node.js', 'Express.js', 'PostgreSQL', 'REST APIs'],
-    image: null,
-    github: null,
-    webapp: null,
+    webapp: 'https://studionest-application.vercel.app/',
   },
   {
     id: 'garima-studio-multiservice',
+    group: 'personal',
+    tier: 'Next.js + TypeScript',
     initials: 'GS',
     title: 'Garima Studio Multiservice Website',
-    category: 'Client & Web Platforms',
-    status: 'Completed',
+    category: 'Next.js & TypeScript',
+    status: 'Live',
     shortDescription:
-      'Modern Next.js and TypeScript multiservice studio web application with Radix UI components, form validation, and EmailJS inquiry integration.',
+      'Modern Next.js and TypeScript multiservice creative studio web application with service showcase, portfolio, booking CTA, Zod validation, and EmailJS integration.',
     description:
-      'A responsive business and multiservice studio website built with Next.js, TypeScript, and Tailwind CSS, featuring accessible Radix UI components, React Hook Form + Zod schema validation, and EmailJS client inquiry handling.',
+      'A responsive creative and multiservice studio web platform built using Next.js, React, TypeScript, and Tailwind CSS. Features an editorial hero experience, service showcase, portfolio section, booking call-to-action, accessible Radix UI primitives, React Hook Form + Zod validation, EmailJS inquiry delivery, and WhatsApp quick contact.',
     architecture:
-      'Next.js App Router frontend in TypeScript with Tailwind CSS, Radix UI primitives, Zod form validation, and EmailJS contact integration deployed on Vercel.',
+      'Next.js App Router application written in TypeScript with Tailwind CSS, Radix UI components, React Hook Form + Zod schema validation, and EmailJS client integration hosted on Vercel.',
     contribution:
-      'Built and deployed the responsive Next.js TypeScript frontend, interactive service showcase, and validated EmailJS contact workflows.',
+      'Designed, built, and deployed the responsive Next.js TypeScript application, interactive service/portfolio sections, and validated contact booking workflows.',
     features: [
-      'Responsive Next.js + TypeScript UI with Radix UI & Tailwind CSS',
-      'Type-safe form validation using React Hook Form and Zod',
-      'Direct service inquiry handling via EmailJS and Vercel Analytics',
+      'Responsive Next.js + TypeScript UI crafted with Tailwind CSS and Radix UI primitives',
+      'Dedicated Services, Portfolio, Contact, and Book Now navigation flows',
+      'Type-safe inquiry form validation powered by React Hook Form and Zod',
+      'EmailJS inquiry delivery and quick WhatsApp customer engagement',
     ],
     tags: ['Next.js', 'React.js', 'TypeScript', 'Tailwind CSS', 'Zod', 'EmailJS'],
-    image: null,
+    image: garimaStudioLogo,
     github: 'https://github.com/Rishisingh96/garima-studio-multiservice-website',
-    webapp: 'https://v0-garima-studio-multiservice.vercel.app',
+    webapp: 'https://v0-garima-studio-multiservice.vercel.app/',
+  },
+  {
+    id: 'roomunity',
+    group: 'personal',
+    tier: 'Java Full Stack',
+    initials: 'RU',
+    title: 'RoomUnity',
+    category: 'Spring Boot + React',
+    status: 'Completed',
+    shortDescription:
+      'Roommate-matching and nearby verified PG/hostel finder web application with Spring Boot REST APIs, Google/GitHub OAuth2 login, and smart lifestyle filters.',
+    description:
+      'A full-stack roommate-matching and PG/hostel discovery web application built with Java, Spring Boot, MySQL, React, Thymeleaf, and Tailwind CSS. Features smart compatibility filters, nearby PG suggestions, Google/GitHub OAuth2 login, email verification, Cloudinary uploads, and privacy-focused WhatsApp, phone, or email connections.',
+    architecture:
+      'Spring Boot backend with Spring Security (OAuth2 Google & GitHub login), REST APIs, MySQL & MongoDB persistence, Cloudinary media storage, and React / Thymeleaf + Tailwind CSS UI.',
+    contribution:
+      'Built backend Spring Boot services, OAuth2 security configuration, smart preference filtering, nearby PG/hostel queries, and responsive frontend screens.',
+    features: [
+      'Smart roommate compatibility filters and nearby verified PG/hostel suggestions',
+      'Secure authentication with Google and GitHub OAuth2 login plus email verification',
+      'Cloudinary profile/room image uploads and privacy-conscious contact sharing',
+      'Light/Dark theme toggle, Find Partner, Find near PG/Hostel, and Admin Panel views',
+    ],
+    tags: [
+      'Java',
+      'Spring Boot',
+      'Spring Security',
+      'OAuth2',
+      'MySQL',
+      'MongoDB',
+      'React.js',
+      'Thymeleaf',
+      'Tailwind CSS',
+    ],
+    image: roomUnityLogo,
+    github: 'https://github.com/Rishisingh96/RoomParterFinderApp',
+    webapp: null,
   },
   {
     id: 'smart-cctv-ai',
+    group: 'personal',
+    tier: 'AI & Computer Vision',
     initials: 'SC',
     title: 'Smart CCTV AI',
-    category: 'Full Stack & AI',
+    category: 'Agentic AI & Computer Vision',
     status: 'In Progress',
     shortDescription:
-      'Computer-vision CCTV monitoring system built with Python FastAPI, YOLOv8, OpenCV, and PostgreSQL to solve real-world farm security challenges.',
+      'AI-powered CCTV security system using OpenCV, YOLO, ByteTrack, FastAPI, PostgreSQL, and a LangGraph AI Agent for intrusion detection and automated alerts.',
     description:
-      'An in-progress AI surveillance and detection system designed to help farmers monitor fields and property using YOLOv8 object detection and OpenCV video processing backed by a FastAPI + PostgreSQL/Alembic backend.',
+      'An AI-powered security and surveillance system engineered to protect farms and properties with real-time human detection, multi-object tracking, and custom polygon restricted-zone intrusion alerts. Integrates an Agentic AI workflow using LangGraph for intelligent security decisions and automated WhatsApp, SMS, and voice-call alerting.',
     architecture:
-      'Python FastAPI + Uvicorn backend integrating Ultralytics YOLOv8 and OpenCV detection pipelines with SQLAlchemy, Alembic migrations, and PostgreSQL storage.',
+      'Python FastAPI + SQLAlchemy + Alembic + PostgreSQL backend paired with OpenCV, Ultralytics YOLO, and ByteTrack vision pipelines and a LangGraph decision-making alert agent.',
     contribution:
-      'Developing the YOLOv8/OpenCV detection pipeline, FastAPI endpoints, SQLAlchemy/Alembic database layer, and automated pytest test suite.',
+      'Building the custom-zone intrusion detection pipeline, YOLO + ByteTrack tracking, FastAPI/PostgreSQL storage layer, and LangGraph multi-channel alert agent.',
     features: [
-      'Real-time object detection pipeline using Ultralytics YOLOv8 and OpenCV',
-      'FastAPI + Uvicorn REST backend with Pydantic configuration',
-      'PostgreSQL persistence managed via SQLAlchemy and Alembic migrations',
+      'Real-time human detection and tracking powered by OpenCV, YOLO, and ByteTrack',
+      'Interactive custom polygon restricted-zone monitoring with live intrusion detection',
+      'LangGraph AI Agent for intelligent escalation and security decision-making',
+      'Automated WhatsApp, SMS, and voice-call alert integrations with FastAPI + PostgreSQL backend',
     ],
-    tags: ['Python', 'FastAPI', 'YOLOv8', 'OpenCV', 'PostgreSQL', 'SQLAlchemy', 'Pytest'],
-    image: null,
+    tags: [
+      'Python',
+      'OpenCV',
+      'YOLO',
+      'ByteTrack',
+      'FastAPI',
+      'PostgreSQL',
+      'SQLAlchemy',
+      'LangGraph',
+    ],
+    image: smartCctvLogo,
     github: 'https://github.com/Rishisingh96/Smart-CCTV-AI',
     webapp: null,
   },
   {
     id: 'smart-email-assistant',
+    group: 'personal',
+    tier: 'AI + Spring Boot',
     initials: 'SE',
     title: 'Smart Email Assistant',
-    category: 'Full Stack & AI',
+    category: 'Java Spring Boot + Gemini AI',
     status: 'Completed',
     shortDescription:
-      'AI-powered email reply generator integrating with Gmail via a Chrome Extension, Spring Boot backend, and Google Gemini API.',
+      'AI-powered email reply generator integrating with Gmail via a Chrome Extension, Spring Boot backend, React testing UI, and Google Gemini API.',
     description:
       'An AI-powered email assistant that integrates with Gmail through a Chrome extension to generate professional, context-aware email replies with selectable tone, backed by Spring Boot and the Google Gemini API.',
     architecture:
@@ -226,34 +243,12 @@ export const projects = [
     webapp: null,
   },
   {
-    id: 'roomunity',
-    initials: 'RU',
-    title: 'RoomUnity',
-    category: 'Java & Spring Boot',
-    status: 'Completed',
-    shortDescription:
-      'Full-stack room partner and PG/hostel finder web application with OAuth2 login, email verification, and smart filters.',
-    description:
-      'A full-stack room partner and PG/hostel finder web application built during training at Ypsilon IT Solutions, enabling users to find compatible roommates using lifestyle filters, OAuth2 login, and verified profiles.',
-    architecture:
-      'Server-rendered Spring Boot MVC application with Spring Security (Google/GitHub OAuth2), MySQL persistence, Cloudinary media storage, and Thymeleaf + Tailwind CSS views.',
-    contribution:
-      'Developed backend controllers, security/OAuth2 configuration, smart filtering queries, and responsive frontend templates.',
-    features: [
-      'Google and GitHub OAuth2 authentication with email verification',
-      'Smart roommate and PG/hostel filtering based on preferences',
-      'Cloudinary image upload and privacy-conscious contact flow',
-    ],
-    tags: ['Java', 'Spring Boot', 'Spring Security', 'OAuth2', 'MySQL', 'Thymeleaf', 'Tailwind CSS'],
-    image: roomUnityLogo,
-    github: 'https://github.com/Rishisingh96/RoomParterFinderApp',
-    webapp: null,
-  },
-  {
     id: 'bazaaro',
+    group: 'personal',
+    tier: 'Java Full Stack',
     initials: 'BZ',
     title: 'Bazaaro',
-    category: 'Java & Spring Boot',
+    category: 'Spring Boot + React',
     status: 'Completed',
     shortDescription:
       'Full-stack e-commerce application backend and API suite featuring User, Product, Category, Seller, Cart, Coupon, and Order modules.',
@@ -275,9 +270,11 @@ export const projects = [
   },
   {
     id: 'quiz-application-microservices',
+    group: 'personal',
+    tier: 'Java Microservices',
     initials: 'QA',
     title: 'Quiz Application (Microservices)',
-    category: 'Java & Spring Boot',
+    category: 'Spring Boot Microservices',
     status: 'Completed',
     shortDescription:
       'Microservices-based quiz platform separating Quiz and Question services with Eureka service discovery and inter-service REST communication.',
@@ -299,9 +296,11 @@ export const projects = [
   },
   {
     id: 'electronic-store-app',
+    group: 'personal',
+    tier: 'Java Full Stack',
     initials: 'ES',
     title: 'Electronic Store App',
-    category: 'Java & Spring Boot',
+    category: 'Spring Boot + React',
     status: 'Completed',
     shortDescription:
       'E-commerce RESTful API with 6 core modules, JWT + Google login, refresh tokens, RBAC, Swagger UI, and React Axios integration.',
@@ -320,5 +319,202 @@ export const projects = [
     image: electronicStoreLogo,
     github: 'https://github.com/Rishisingh96/Electronic-Store-App',
     webapp: null,
+  },
+
+  // ==============================================================
+  // 2. COMPANY PRODUCTION & CLIENT PROJECTS (Requested Sequence)
+  // ==============================================================
+  {
+    id: 'tenderlyyours-restaurant',
+    group: 'company',
+    subGroup: 'Web & Client Projects',
+    tier: 'Client Static Web Project',
+    initials: 'TY',
+    title: 'TenderlyYours — Restaurant Menu Website',
+    category: 'Webix Infotech • Static Web',
+    status: 'Client Project',
+    shortDescription:
+      'Responsive static restaurant menu website crafted for a dining client with categorized dishes, clear pricing presentation, and mobile-first browsing.',
+    description:
+      'A responsive static restaurant menu website built for a hospitality client during my work at Webix Infotech. Designed for fast loading and effortless mobile scanning so diners can browse categorized food/beverage sections, view dish descriptions and pricing clearly, and connect with the restaurant from any device.',
+    architecture:
+      'Lightweight static responsive web architecture optimized for instant page loads, clean semantic markup, and mobile-first menu navigation.',
+    contribution:
+      'Designed and built the complete responsive UI, categorized digital menu layout, dish presentation cards, and mobile navigation experience.',
+    features: [
+      'Categorized restaurant menu showcase with clean dish descriptions and structured pricing',
+      'Mobile-first responsive layout tailored for quick QR/tabletop menu browsing',
+      'Fast-loading static frontend with accessible typography and visual hierarchy',
+      'Clean brand presentation with contact and restaurant location/inquiry details',
+    ],
+    tags: ['React.js', 'Tailwind CSS', 'JavaScript', 'Responsive UI', 'SEO'],
+    image: null,
+    github: null,
+    webapp: null,
+  },
+  {
+    id: 'mahabharat-path-epaper',
+    group: 'company',
+    subGroup: 'Web & Client Projects',
+    tier: 'Production Live • ePaper',
+    initials: 'MP',
+    title: 'Mahabharat Path ePaper',
+    category: 'Webix Infotech • Next.js + FastAPI',
+    status: 'Live',
+    shortDescription:
+      'Live digital newspaper ePaper platform built with Next.js and Python FastAPI featuring edition-wise weekly editions, an online reader, and SEO optimization.',
+    description:
+      'The production Mahabharat Path ePaper publishing platform developed at Webix Infotech using Next.js and Python FastAPI. Supports edition-wise weekly newspaper publications, an interactive online ePaper reader, and SEO-focused page delivery for search discoverability.',
+    architecture:
+      'SEO-focused Next.js frontend communicating with a Python FastAPI REST backend for edition indexing, publication pages, and reader delivery.',
+    contribution:
+      'Built the Next.js frontend and FastAPI backend endpoints for weekly edition-wise publishing, online reader experience, and technical SEO.',
+    features: [
+      'Edition-wise weekly newspaper archive and publication browsing',
+      'Interactive online ePaper reader optimized for desktop and mobile reading',
+      'SEO-focused Next.js routing, metadata structure, and fast content delivery',
+      'High-performance Python FastAPI backend powering edition APIs',
+    ],
+    tags: ['Next.js', 'React.js', 'Python', 'FastAPI', 'TypeScript', 'Tailwind CSS', 'REST APIs'],
+    image: null,
+    github: null,
+    webapp: 'https://epaper.mahabharatpath.com/',
+  },
+  {
+    id: 'automotive-client-platform',
+    group: 'company',
+    subGroup: 'Web & Client Projects',
+    tier: 'Live Client Platform',
+    initials: 'AC',
+    title: 'Automotive Client Platform (Car Project)',
+    category: 'Webix Infotech • Client Platform',
+    status: 'Client Project',
+    shortDescription:
+      'Live automotive client web platform enhanced with new product features, production bug fixes, and measurable performance improvements.',
+    description:
+      'Ongoing full-stack engineering contribution on a live automotive client platform at Webix Infotech, delivering new feature modules, resolving production issues under tight client deadlines, and improving overall application responsiveness and reliability.',
+    architecture:
+      'Full-stack production web platform with modular frontend components and RESTful backend integrations.',
+    contribution:
+      'Implemented client-requested features, diagnosed and resolved live production bugs, and delivered frontend/API performance optimizations.',
+    features: [
+      'New feature delivery aligned with live automotive business workflows',
+      'Production bug triage and rapid stability fixes under tight deadlines',
+      'Performance optimization across UI rendering and API data fetching',
+    ],
+    tags: ['React.js', 'Next.js', 'Node.js', 'Express.js', 'REST APIs', 'Tailwind CSS'],
+    image: null,
+    github: null,
+    webapp: null,
+  },
+  {
+    id: 'b2b-accounting-software',
+    group: 'company',
+    subGroup: 'Enterprise & Flagship Platforms',
+    tier: 'Enterprise Software',
+    initials: 'B2B',
+    title: 'B2B Accounting Software',
+    category: 'Webix Infotech • Wholesale ERP',
+    status: 'Client Project',
+    shortDescription:
+      'Enterprise B2B accounting platform built for wholesale businesses covering automated billing, inventory tracking, GST workflows, and business reporting.',
+    description:
+      'A comprehensive B2B accounting and operations software suite developed at Webix Infotech specifically for wholesale businesses, streamlining day-to-day billing, multi-item inventory control, GST calculations, and financial reporting.',
+    architecture:
+      'Full-stack database-driven web architecture with relational PostgreSQL/Prisma schemas for transactions, inventory ledgers, and GST reporting.',
+    contribution:
+      'Developed core full-stack modules covering wholesale billing, stock/inventory management, GST calculation flows, and reporting dashboards.',
+    features: [
+      'Wholesale billing and invoice generation workflows',
+      'Real-time inventory tracking across stock movements',
+      'GST calculation support and compliance-ready accounting records',
+      'Structured financial and operational reporting views',
+    ],
+    tags: [
+      'React.js',
+      'TypeScript',
+      'Node.js',
+      'Express.js',
+      'PostgreSQL',
+      'Prisma ORM',
+      'REST APIs',
+    ],
+    image: null,
+    github: null,
+    webapp: null,
+  },
+  {
+    id: 'digichakshu',
+    group: 'company',
+    subGroup: 'Enterprise & Flagship Platforms',
+    tier: 'Production Live • FinTech',
+    initials: 'DC',
+    title: 'DigiChakshu',
+    category: 'Webix Infotech • Banking & Digital Assistant',
+    status: 'Live',
+    shortDescription:
+      'Live banking and citizen digital assistant platform featuring 33 financial calculators and tools, Digizone, location services, and bulk upload workflows.',
+    description:
+      'A large-scale banking and digital assistant web platform (digichakshu.in) built at Webix Infotech, offering bilingual English/Hindi experiences across Banking, Insurance, Markets, Government, and Education. Contributed 33 interactive financial calculators and tools along with Digizone, location services, bulk upload service, and multiple supporting modules.',
+    architecture:
+      'Full-stack React/Next.js and Node.js/PostgreSQL platform supporting modular financial calculator engines, bilingual UI, location APIs, and bulk data ingestion.',
+    contribution:
+      'Engineered 33 interactive financial calculators and tools, built the Digizone module, integrated location services, and developed the bulk upload service.',
+    features: [
+      '33 interactive financial calculators and planning tools for banking and investment decisions',
+      'Digizone module and location-based services for citizen and branch discovery',
+      'Bulk upload service and supporting backend modules for operational efficiency',
+      'Bilingual (English & Hindi) responsive interface covering Banking, Insurance, Markets, and Government tools',
+    ],
+    tags: [
+      'React.js',
+      'Next.js',
+      'Node.js',
+      'Express.js',
+      'PostgreSQL',
+      'Prisma ORM',
+      'Tailwind CSS',
+      'REST APIs',
+    ],
+    image: digiChakshuLogo,
+    github: null,
+    webapp: 'https://digichakshu.in/',
+  },
+  {
+    id: 'diamond-battery-platform',
+    group: 'company',
+    subGroup: 'Enterprise & Flagship Platforms',
+    tier: 'End-to-End Client Platform',
+    initials: 'DB',
+    title: 'Diamond Batteries — Battery Business Platform',
+    category: 'Webix Infotech • Operations Dashboard',
+    status: 'Client Review',
+    shortDescription:
+      'End-to-end Battery Management System owned from requirements and client communication to full-stack build for tracking claims, BOR/WNA, faulty units, and multi-shop operations.',
+    description:
+      'An end-to-end client Battery Management System (Diamond Batteries) owned from initial requirements gathering and direct client communication through full-stack implementation, currently in client review. Provides a centralized admin operations dashboard tracking Total Batteries, BOR/WNA returns, Faulty/P.H.P.D.H/A.P.D.H units, Down, Pending inspections, MultiShop Management, Company & Customer records, and claim serial number search.',
+    architecture:
+      'Full-stack web application with role-based admin dashboard, claim/serial search APIs, multi-shop inventory & return tracking, and persistent relational database storage.',
+    contribution:
+      'Owned the project end-to-end at Webix Infotech — led client requirement discussions, designed workflows, and built the complete frontend dashboard and backend APIs.',
+    features: [
+      'Centralized Batteries Overview dashboard tracking Total Battery, BOR/WNA, Faulty, Down, and Pending inspections',
+      'Instant search by Claim No. or Claim Battery Serial Number with Super Admin controls',
+      'Battery Management workflows (Battery List, BOR/WNA, Faulty tracking, Overall Status)',
+      'MultiShop Management for secondary shops alongside Company and Customer directories',
+    ],
+    tags: [
+      'React.js',
+      'TypeScript',
+      'Node.js',
+      'Express.js',
+      'PostgreSQL',
+      'Prisma ORM',
+      'Tailwind CSS',
+      'REST APIs',
+    ],
+    image: batteryPlatformLogo,
+    github: null,
+    webapp: 'https://stagebattery.webixinfotech.in/dashboard',
   },
 ];

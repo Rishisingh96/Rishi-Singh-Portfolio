@@ -44,13 +44,15 @@ export const skillCategories = [
       { name: 'FastAPI', logo: null, iconKey: 'zap' },
       { name: 'Spring Boot', logo: springbootLogo, iconKey: 'server' },
       { name: 'REST APIs', logo: null, iconKey: 'server' },
+      { name: 'Redis', logo: null, iconKey: 'database' },
+      { name: 'Microservices', level: 'Basic', logo: null, iconKey: 'layers' },
     ],
   },
   {
     title: 'Databases and ORM',
     skills: [
-      { name: 'MongoDB', logo: mongodbLogo, iconKey: 'database' },
       { name: 'PostgreSQL', logo: postgreLogo, iconKey: 'database' },
+      { name: 'MongoDB', logo: mongodbLogo, iconKey: 'database' },
       { name: 'MySQL', logo: mysqlLogo, iconKey: 'database' },
       { name: 'Prisma ORM', logo: null, iconKey: 'database' },
       { name: 'Mongoose', logo: null, iconKey: 'database' },
@@ -59,10 +61,13 @@ export const skillCategories = [
   {
     title: 'AI and Automation',
     skills: [
+      { name: 'Generative AI', logo: null, iconKey: 'cpu' },
+      { name: 'Agentic AI', logo: null, iconKey: 'cpu' },
       { name: 'Gemini API', logo: null, iconKey: 'cpu' },
       { name: 'LangChain', logo: null, iconKey: 'link' },
       { name: 'LangGraph', level: 'Basic', logo: null, iconKey: 'graph' },
       { name: 'n8n', level: 'Basic', logo: null, iconKey: 'cogs' },
+      { name: 'AI Tools (Claude, ChatGPT)', logo: null, iconKey: 'cpu' },
     ],
   },
   {
@@ -80,11 +85,11 @@ export const skillCategories = [
       { name: 'Git', logo: gitLogo, iconKey: 'tool' },
       { name: 'GitHub', logo: null, iconKey: 'github' },
       { name: 'Docker', logo: null, iconKey: 'docker' },
-      { name: 'Jenkins', logo: null, iconKey: 'jenkins' },
+      { name: 'Jenkins (CI/CD)', logo: null, iconKey: 'jenkins' },
       { name: 'AWS EC2', level: 'Basic', logo: null, iconKey: 'aws' },
       { name: 'Swagger', logo: null, iconKey: 'fileCode' },
-      { name: 'Postman', logo: postmanLogo, iconKey: 'tool' },
-      { name: 'JUnit', logo: null, iconKey: 'check' },
+      { name: 'JUnit (Unit Testing)', logo: null, iconKey: 'check' },
+      { name: 'Postman (API Testing)', logo: postmanLogo, iconKey: 'tool' },
     ],
   },
 ];

@@ -2,16 +2,16 @@ export const certifications = [
   {
     id: 0,
     title: 'Data Structures & Algorithms with Java',
-    issuer: 'Apna College',
+    issuer: 'Apna College (Online)',
     date: 'Jan 2025 – Jun 2025',
     desc: 'Completed comprehensive training in Data Structures and Algorithms using Java, covering arrays, linked lists, stacks, queues, trees, graphs, recursion, and complexity analysis.',
   },
   {
     id: 1,
     title: 'Full Stack Development Training',
-    issuer: 'Universal Informatics, Indore',
+    issuer: 'Universal Informatics, Indore (Onsite)',
     date: 'Aug 2024 – Oct 2024',
-    desc: 'Completed hands-on software development training covering core programming concepts, object-oriented design, database connectivity, and full-stack web application fundamentals.',
+    desc: 'Completed onsite hands-on full-stack software development training covering core programming, object-oriented design, database connectivity, and web application fundamentals.',
   },
   {
     id: 2,

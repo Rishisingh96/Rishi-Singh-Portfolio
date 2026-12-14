@@ -3,7 +3,7 @@ import emailjs from "@emailjs/browser";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { FiMail, FiMapPin, FiSend } from "react-icons/fi";
+import { FiMail, FiMapPin, FiPhone, FiSend } from "react-icons/fi";
 import { profile } from "../../data/profile";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -132,6 +132,25 @@ const Contact = () => {
                   </p>
                 </div>
               </a>
+
+              {profile.phone && (
+                <a
+                  href={`tel:${profile.phone.replace(/[^+\d]/g, "")}`}
+                  className="flex items-start gap-3 p-3 rounded-xl bg-[#131025] border border-white/10 hover:border-purple-500/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8245ec]"
+                >
+                  <FiPhone
+                    className="text-[#a855f7] mt-0.5 shrink-0"
+                    size={18}
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-xs text-gray-400">Phone</p>
+                    <p className="text-sm font-medium text-white">
+                      {profile.phone}
+                    </p>
+                  </div>
+                </a>
+              )}
 
               <div className="flex items-start gap-3 p-3 rounded-xl bg-[#131025] border border-white/10">
                 <FiMapPin

@@ -2,17 +2,23 @@ import { useState, useEffect, useRef } from "react";
 import { FaGithub } from "react-icons/fa";
 import {
   FiArrowUpRight,
+  FiBriefcase,
+  FiCalendar,
   FiCheckCircle,
   FiClock,
+  FiCode,
   FiExternalLink,
   FiLayers,
   FiX,
 } from "react-icons/fi";
-import { projects, projectCategories } from "../../data/projects";
+import { projects, projectGroups } from "../../data/projects";
 
 const getStatusBadgeStyle = (status) => {
   if (status === "In Progress") {
     return "bg-amber-500/15 text-amber-300 border-amber-400/40";
+  }
+  if (status === "Client Review") {
+    return "bg-sky-500/15 text-sky-300 border-sky-400/40";
   }
   if (status === "Client Project") {
     return "bg-purple-500/20 text-purple-200 border-purple-400/40";
@@ -20,17 +26,182 @@ const getStatusBadgeStyle = (status) => {
   return "bg-emerald-500/15 text-emerald-300 border-emerald-400/35";
 };
 
+const ProjectCard = ({ project, onOpen }) => (
+  <article
+    onClick={() => onOpen(project)}
+    onKeyDown={(e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        onOpen(project);
+      }
+    }}
+    tabIndex={0}
+    role="button"
+    aria-label={`View details for ${project.title}`}
+    className="group flex flex-col border border-white/15 bg-gray-900/90 backdrop-blur-md rounded-2xl shadow-xl overflow-hidden cursor-pointer hover:border-purple-500/60 hover:shadow-[0_8px_30px_rgba(130,69,236,0.26)] hover:-translate-y-1 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8245ec]"
+  >
+    {/* Preview Image or Honest Designed Placeholder */}
+    <div className="p-4 pb-0">
+      {project.image ? (
+        <div className="relative h-48 w-full overflow-hidden rounded-xl border border-white/10 bg-[#0d0a1c]">
+          <img
+            src={project.image}
+            alt={`${project.title} screenshot`}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
+          />
+          <span
+            className={`absolute top-2.5 right-2.5 inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border backdrop-blur-md bg-[#050414]/80 ${getStatusBadgeStyle(
+              project.status
+            )}`}
+          >
+            {project.status === "In Progress" ? (
+              <FiClock aria-hidden="true" />
+            ) : (
+              <FiCheckCircle aria-hidden="true" />
+            )}
+            {project.status}
+          </span>
+        </div>
+      ) : (
+        <div className="relative h-48 w-full overflow-hidden rounded-xl border border-purple-500/25 bg-gradient-to-br from-[#171134] via-[#0d0a1d] to-[#1e1240] p-4 flex flex-col justify-between">
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-purple-300 bg-purple-500/15 px-2.5 py-1 rounded-full border border-purple-500/30">
+              <FiLayers aria-hidden="true" />
+              {project.tier}
+            </span>
+            <span
+              className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full border ${getStatusBadgeStyle(
+                project.status
+              )}`}
+            >
+              {project.status === "In Progress" ? (
+                <FiClock aria-hidden="true" />
+              ) : (
+                <FiCheckCircle aria-hidden="true" />
+              )}
+              {project.status}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3.5 my-auto py-2">
+            <div className="w-12 h-12 shrink-0 rounded-xl bg-[#8245ec]/25 border border-purple-400/45 flex items-center justify-center text-base font-bold tracking-wider text-purple-100">
+              {project.initials}
+            </div>
+            <div className="min-w-0">
+              <p className="text-[11px] uppercase tracking-wider text-gray-400">
+                Core Stack
+              </p>
+              <p className="text-xs sm:text-sm font-medium text-gray-200 mt-0.5 line-clamp-2">
+                {project.tags.slice(0, 4).join(" • ")}
+              </p>
+            </div>
+          </div>
+
+          <p className="text-[11px] text-gray-400">
+            {project.features.length} documented features • Click to inspect
+          </p>
+        </div>
+      )}
+    </div>
+
+    {/* Card Body */}
+    <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between">
+      <div>
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span className="text-xs font-medium text-purple-300">
+            {project.category}
+          </span>
+          {project.period && (
+            <span className="inline-flex items-center gap-1 text-[11px] text-gray-400">
+              <FiCalendar aria-hidden="true" />
+              {project.period}
+            </span>
+          )}
+        </div>
+
+        <h4 className="text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-purple-200 transition-colors">
+          {project.title}
+        </h4>
+        <p className="text-sm text-gray-300/85 mb-4 line-clamp-3 leading-relaxed">
+          {project.shortDescription}
+        </p>
+      </div>
+
+      <div>
+        <div className="flex flex-wrap gap-1.5 mb-4">
+          {project.tags.slice(0, 5).map((tag) => (
+            <span
+              key={tag}
+              className="inline-block bg-[#251f38] text-xs font-medium text-purple-300 rounded-full px-2.5 py-1"
+            >
+              {tag}
+            </span>
+          ))}
+          {project.tags.length > 5 && (
+            <span className="inline-block bg-white/5 text-xs font-medium text-gray-300 rounded-full px-2.5 py-1">
+              +{project.tags.length - 5}
+            </span>
+          )}
+        </div>
+
+        <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2 text-xs font-semibold">
+          <span className="inline-flex items-center gap-1 text-purple-300 group-hover:text-white transition-colors">
+            <span>View Details</span>
+            <FiArrowUpRight aria-hidden="true" />
+          </span>
+
+          <div
+            className="flex items-center gap-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} GitHub repository`}
+                className="inline-flex items-center gap-1 text-gray-300 hover:text-white transition-colors"
+              >
+                <FaGithub aria-hidden="true" />
+                <span>Code</span>
+              </a>
+            )}
+            {project.webapp && (
+              <a
+                href={project.webapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} Live Demo`}
+                className="inline-flex items-center gap-1 text-emerald-300 hover:text-emerald-200 transition-colors"
+              >
+                <FiExternalLink aria-hidden="true" />
+                <span>Live</span>
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+);
+
 const Work = () => {
-  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [activeGroup, setActiveGroup] = useState("all");
   const [selectedProject, setSelectedProject] = useState(null);
   const modalRef = useRef(null);
   const closeButtonRef = useRef(null);
   const previousFocusRef = useRef(null);
 
-  const filteredProjects =
-    selectedCategory === "All"
-      ? projects
-      : projects.filter((project) => project.category === selectedCategory);
+  const personalProjects = projects.filter((p) => p.group === "personal");
+  const companyProjects = projects.filter((p) => p.group === "company");
+  const companySmallProjects = companyProjects.filter(
+    (p) => p.subGroup === "Web & Client Projects"
+  );
+  const companyFlagshipProjects = companyProjects.filter(
+    (p) => p.subGroup === "Enterprise & Flagship Platforms"
+  );
 
   const handleOpenModal = (project) => {
     previousFocusRef.current = document.activeElement;
@@ -92,6 +263,9 @@ const Work = () => {
     };
   }, [selectedProject]);
 
+  const personalMeta = projectGroups.find((g) => g.id === "personal");
+  const companyMeta = projectGroups.find((g) => g.id === "company");
+
   return (
     <section
       id="work"
@@ -105,175 +279,149 @@ const Work = () => {
           </h2>
           <div className="w-24 h-1 bg-[#8245ec] mx-auto mt-3" />
           <p className="text-gray-300/90 mt-4 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto">
-            Selected full-stack, AI-integrated, client, and Java backend systems
-            built across production and independent projects.
+            Organized across Personal Full-Stack &amp; AI Projects and Company
+            Production &amp; Client Platforms built at Webix Infotech.
           </p>
         </div>
 
-        {/* Category Filters */}
+        {/* Group View Selector */}
         <div
           role="group"
-          aria-label="Filter projects by category"
-          className="flex flex-wrap justify-center gap-2 sm:gap-2.5 mb-12"
+          aria-label="Filter projects by section"
+          className="flex flex-wrap justify-center gap-2.5 mb-14"
         >
-          {projectCategories.map((category) => {
-            const isActive = selectedCategory === category;
+          {projectGroups.map((group) => {
+            const isActive = activeGroup === group.id;
+            const count =
+              group.id === "all"
+                ? projects.length
+                : group.id === "personal"
+                ? personalProjects.length
+                : companyProjects.length;
+
             return (
               <button
-                key={category}
+                key={group.id}
                 type="button"
                 aria-pressed={isActive}
-                onClick={() => setSelectedCategory(category)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8245ec] ${
+                onClick={() => setActiveGroup(group.id)}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8245ec] ${
                   isActive
-                    ? "bg-[#8245ec] text-white border-[#8245ec] shadow-[0_4px_16px_rgba(130,69,236,0.4)]"
+                    ? "bg-[#8245ec] text-white border-[#8245ec] shadow-[0_4px_18px_rgba(130,69,236,0.45)]"
                     : "bg-gray-900/80 text-gray-300 border-white/15 hover:border-purple-500/50 hover:text-white"
                 }`}
               >
-                {category}
+                <span>{group.label}</span>
+                <span
+                  className={`text-[11px] px-2 py-0.5 rounded-full ${
+                    isActive
+                      ? "bg-white/20 text-white"
+                      : "bg-white/10 text-gray-300"
+                  }`}
+                >
+                  {count}
+                </span>
               </button>
             );
           })}
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid gap-7 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-          {filteredProjects.map((project) => (
-            <article
-              key={project.id}
-              onClick={() => handleOpenModal(project)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  handleOpenModal(project);
-                }
-              }}
-              tabIndex={0}
-              role="button"
-              aria-label={`View details for ${project.title}`}
-              className="group flex flex-col border border-white/15 bg-gray-900/90 backdrop-blur-md rounded-2xl shadow-xl overflow-hidden cursor-pointer hover:border-purple-500/60 hover:shadow-[0_6px_26px_rgba(130,69,236,0.24)] hover:-translate-y-1 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8245ec]"
-            >
-              {/* Preview Image or Honest Designed Placeholder */}
-              <div className="p-4 pb-0">
-                {project.image ? (
-                  <div className="relative h-48 w-full overflow-hidden rounded-xl border border-white/10 bg-[#0d0a1c]">
-                    <img
-                      src={project.image}
-                      alt={`${project.title} screenshot`}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
-                    />
-                  </div>
-                ) : (
-                  <div className="relative h-48 w-full overflow-hidden rounded-xl border border-purple-500/20 bg-gradient-to-br from-[#161030] via-[#0d0a1d] to-[#1a1138] p-4 flex flex-col justify-between">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-purple-300 bg-purple-500/15 px-2.5 py-1 rounded-full border border-purple-500/30">
-                        <FiLayers aria-hidden="true" />
-                        {project.category}
-                      </span>
-                      <span
-                        className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full border ${getStatusBadgeStyle(
-                          project.status
-                        )}`}
-                      >
-                        {project.status === "In Progress" ? (
-                          <FiClock aria-hidden="true" />
-                        ) : (
-                          <FiCheckCircle aria-hidden="true" />
-                        )}
-                        {project.status}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-3.5 my-auto py-2">
-                      <div className="w-12 h-12 shrink-0 rounded-xl bg-[#8245ec]/20 border border-purple-400/40 flex items-center justify-center text-lg font-bold tracking-wider text-purple-200">
-                        {project.initials || "PR"}
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-[11px] uppercase tracking-wider text-gray-400">
-                          Core Stack
-                        </p>
-                        <p className="text-xs sm:text-sm font-medium text-gray-200 mt-0.5 line-clamp-2">
-                          {project.tags.slice(0, 4).join(" • ")}
-                        </p>
-                      </div>
-                    </div>
-
-                    <p className="text-[11px] text-gray-400">
-                      Preview screenshot pending
-                    </p>
-                  </div>
-                )}
-              </div>
-
-              {/* Card Body */}
-              <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between">
+        <div className="space-y-16">
+          {/* ===========================================
+              SECTION 1: PERSONAL PROJECTS
+              =========================================== */}
+          {(activeGroup === "all" || activeGroup === "personal") && (
+            <div>
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-8 border-b border-white/10">
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-xs font-medium text-purple-300">
-                      {project.category}
-                    </span>
-                    {project.image && (
-                      <span
-                        className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${getStatusBadgeStyle(
-                          project.status
-                        )}`}
-                      >
-                        {project.status}
-                      </span>
-                    )}
-                  </div>
-
-                  <h3 className="text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-purple-200 transition-colors">
-                    {project.title}
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-purple-300 bg-[#8245ec]/15 border border-purple-500/30 px-3 py-1 rounded-full mb-2.5">
+                    <FiCode aria-hidden="true" />
+                    <span>01 • Personal Showcase</span>
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-bold text-white">
+                    {personalMeta.title}
                   </h3>
-                  <p className="text-sm text-gray-300/85 mb-4 line-clamp-3 leading-relaxed">
-                    {project.shortDescription}
+                  <p className="text-sm sm:text-base text-gray-300/85 mt-1.5 max-w-3xl">
+                    {personalMeta.subtitle}
                   </p>
                 </div>
+                <span className="text-xs sm:text-sm font-medium text-gray-400 shrink-0">
+                  {personalProjects.length} Projects
+                </span>
+              </div>
 
+              <div className="grid gap-7 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                {personalProjects.map((project) => (
+                  <ProjectCard
+                    key={project.id}
+                    project={project}
+                    onOpen={handleOpenModal}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* ===========================================
+              SECTION 2: COMPANY PRODUCTION & CLIENT PROJECTS
+              =========================================== */}
+          {(activeGroup === "all" || activeGroup === "company") && (
+            <div>
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-8 border-b border-white/10">
                 <div>
-                  <div className="flex flex-wrap gap-1.5 mb-4">
-                    {project.tags.slice(0, 4).map((tag) => (
-                      <span
-                        key={tag}
-                        className="inline-block bg-[#251f38] text-xs font-medium text-purple-300 rounded-full px-2.5 py-1"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                    {project.tags.length > 4 && (
-                      <span className="inline-block bg-white/5 text-xs font-medium text-gray-300 rounded-full px-2.5 py-1">
-                        +{project.tags.length - 4}
-                      </span>
-                    )}
-                  </div>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-purple-300 bg-[#8245ec]/15 border border-purple-500/30 px-3 py-1 rounded-full mb-2.5">
+                    <FiBriefcase aria-hidden="true" />
+                    <span>02 • Webix Infotech Production</span>
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-bold text-white">
+                    {companyMeta.title}
+                  </h3>
+                  <p className="text-sm sm:text-base text-gray-300/85 mt-1.5 max-w-3xl">
+                    {companyMeta.subtitle}
+                  </p>
+                </div>
+                <span className="text-xs sm:text-sm font-medium text-gray-400 shrink-0">
+                  {companyProjects.length} Projects
+                </span>
+              </div>
 
-                  <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-purple-300">
-                    <span className="inline-flex items-center gap-1 group-hover:text-white transition-colors">
-                      <span>View Details</span>
-                      <FiArrowUpRight aria-hidden="true" />
-                    </span>
-                    <div className="flex items-center gap-2.5">
-                      {project.webapp && (
-                        <span className="inline-flex items-center gap-1 text-emerald-300">
-                          <FiExternalLink aria-hidden="true" />
-                          <span>Live</span>
-                        </span>
-                      )}
-                      {project.github && (
-                        <span className="inline-flex items-center gap-1 text-gray-400">
-                          <FaGithub aria-hidden="true" />
-                          <span>GitHub</span>
-                        </span>
-                      )}
-                    </div>
+              <div className="space-y-10">
+                {/* Sub-group 1: Small / Web & Client Platforms */}
+                <div>
+                  <h4 className="text-sm sm:text-base font-semibold uppercase tracking-wider text-purple-300 mb-5 flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-[#a855f7]" />
+                    <span>Web &amp; Client Platforms</span>
+                  </h4>
+                  <div className="grid gap-7 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                    {companySmallProjects.map((project) => (
+                      <ProjectCard
+                        key={project.id}
+                        project={project}
+                        onOpen={handleOpenModal}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                {/* Sub-group 2: Enterprise & Flagship Platforms */}
+                <div>
+                  <h4 className="text-sm sm:text-base font-semibold uppercase tracking-wider text-purple-300 mb-5 flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-[#a855f7]" />
+                    <span>Enterprise &amp; Flagship Platforms</span>
+                  </h4>
+                  <div className="grid gap-7 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                    {companyFlagshipProjects.map((project) => (
+                      <ProjectCard
+                        key={project.id}
+                        project={project}
+                        onOpen={handleOpenModal}
+                      />
+                    ))}
                   </div>
                 </div>
               </div>
-            </article>
-          ))}
+            </div>
+          )}
         </div>
       </div>
 
@@ -309,6 +457,12 @@ const Work = () => {
                   )}
                   {selectedProject.status}
                 </span>
+                {selectedProject.period && (
+                  <span className="inline-flex items-center gap-1 text-xs text-gray-300 bg-white/5 border border-white/10 px-2.5 py-1 rounded-full">
+                    <FiCalendar aria-hidden="true" />
+                    {selectedProject.period}
+                  </span>
+                )}
               </div>
 
               <button
@@ -328,7 +482,7 @@ const Work = () => {
                   <img
                     src={selectedProject.image}
                     alt={`${selectedProject.title} screenshot`}
-                    className="w-full max-h-72 object-contain rounded-lg"
+                    className="w-full max-h-80 object-contain rounded-lg"
                   />
                 </div>
               )}
@@ -350,7 +504,7 @@ const Work = () => {
                   <h4 className="text-xs sm:text-sm uppercase tracking-wider font-semibold text-purple-300 mb-2">
                     Key Features
                   </h4>
-                  <ul className="space-y-1.5 text-sm text-gray-300 list-disc list-inside">
+                  <ul className="space-y-2 text-sm text-gray-300 list-disc list-inside">
                     {selectedProject.features.map((feature, index) => (
                       <li key={index} className="leading-relaxed">
                         {feature}
@@ -408,7 +562,7 @@ const Work = () => {
                       className="flex-1 inline-flex items-center justify-center gap-2 bg-gray-800 hover:bg-gray-700 text-white px-5 py-2.5 rounded-xl text-sm sm:text-base font-semibold border border-white/15 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8245ec]"
                     >
                       <FaGithub aria-hidden="true" />
-                      <span>View Code</span>
+                      <span>View Source Code</span>
                     </a>
                   )}
                   {selectedProject.webapp && (
@@ -419,14 +573,13 @@ const Work = () => {
                       className="flex-1 inline-flex items-center justify-center gap-2 bg-[#8245ec] hover:bg-purple-600 text-white px-5 py-2.5 rounded-xl text-sm sm:text-base font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8245ec]"
                     >
                       <FiExternalLink aria-hidden="true" />
-                      <span>Live Demo</span>
+                      <span>Open Live Demo</span>
                     </a>
                   )}
                 </div>
               ) : (
                 <p className="text-xs sm:text-sm text-gray-400 italic pt-2 border-t border-white/10">
-                  Public repository and live deployment links are not attached for
-                  this project yet.
+                  Private client / internal repository — live link not publicly listed.
                 </p>
               )}
             </div>
